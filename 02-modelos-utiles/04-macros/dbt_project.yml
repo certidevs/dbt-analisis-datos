@@ -1,0 +1,16 @@
+name: tienda
+version: '1.0'
+profile: tienda
+model-paths: [models]
+models:
+  tienda:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+flags:
+  send_anonymous_usage_stats: false
+vars:
+  fecha_inicio: '2025-01-01'

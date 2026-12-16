@@ -1,0 +1,17 @@
+-- Práctica 1: el precio y el coste vigentes de un producto.
+--
+-- El snapshot precios_productos guarda una versión por cada cambio de
+-- precio o coste. Escribe una consulta sobre main.precios_productos que
+-- devuelva el precio y el coste vigentes del producto 101 (las botas Aneto):
+-- la versión cuya fecha de cierre, dbt_valid_to, está vacía.
+--
+-- Resultado esperado (precio, coste): 129.9, 70.15
+--
+-- Ejecuta tu consulta con el cliente de DuckDB, desde la carpeta del
+-- repositorio, con el proyecto ya construido (dbt build):
+--
+--     duckdb proyecto-brujula/tienda.duckdb -c ".read 03-confianza/practicas/practica_1.sql"
+--
+-- La solución está en soluciones/practica_1_resuelta.sql.
+
+-- TU CONSULTA AQUÍ

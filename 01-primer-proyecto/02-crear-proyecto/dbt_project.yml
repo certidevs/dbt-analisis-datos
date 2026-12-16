@@ -1,0 +1,6 @@
+name: tienda
+version: '1.0'
+profile: tienda
+model-paths: [models]
+flags:
+  send_anonymous_usage_stats: false

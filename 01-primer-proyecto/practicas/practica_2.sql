@@ -1,0 +1,17 @@
+-- Práctica 2: los clientes de cada ciudad.
+--
+-- Escribe una consulta sobre crudo.clientes que devuelva cuántos clientes
+-- hay en cada ciudad, de mayor a menor y, en empate, por nombre.
+--
+-- Resultado esperado (ciudad, clientes):
+--   Madrid 282, Barcelona 259, Valencia 120, Sevilla 111, Bilbao 98,
+--   Zaragoza 88, A Coruña 64, Málaga 62, Granada 58, Oviedo 58
+--
+-- Ejecuta tu consulta con el cliente de DuckDB, desde la carpeta del
+-- repositorio:
+--
+--     duckdb proyecto-brujula/tienda.duckdb -c ".read 01-primer-proyecto/practicas/practica_2.sql"
+--
+-- La solución está en soluciones/practica_2_resuelta.sql.
+
+-- TU CONSULTA AQUÍ

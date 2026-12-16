@@ -1,0 +1,7 @@
+snapshots:
+  - name: precios_productos
+    relation: source('tienda', 'productos')
+    config:
+      unique_key: producto_id
+      strategy: check
+      check_cols: [precio, coste]

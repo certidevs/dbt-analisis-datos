@@ -1,0 +1,38 @@
+name: comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Instalar las bibliotecas
+        run: uv sync
+
+      - name: Descargar los datos de Brújula
+        run: uv run python datos/descargar.py
+
+      - name: Cargar las tablas en crudo
+        run: uv run python proyecto-brujula/cargar.py
+
+      - name: Instalar los paquetes de dbt
+        run: cd proyecto-brujula && uv run dbt deps
+
+      - name: Construir el proyecto terminado
+        run: cd proyecto-brujula && uv run dbt build
+
+      - name: Comprobar las soluciones de las prácticas
+        run: |
+          for modulo in 01-primer-proyecto 02-modelos-utiles 03-confianza; do
+            echo "::group::$modulo"
+            uv run python "$modulo/practicas/comprobar.py"
+            echo "::endgroup::"
+          done

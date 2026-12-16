@@ -1,0 +1,15 @@
+tienda:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: tienda.duckdb
+      schema: main
+    referencia:
+      type: duckdb
+      path: tienda.duckdb
+      schema: publicacion
+    revision:
+      type: duckdb
+      path: tienda.duckdb
+      schema: revision

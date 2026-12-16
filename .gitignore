@@ -1,0 +1,27 @@
+# Entorno y metadatos de uv
+.venv/
+
+# Datos descargados: no se suben, se bajan con datos/descargar.py
+datos/*.zip
+datos/LEEME.txt
+datos/*.csv
+
+# Lo que genera dbt
+target/
+logs/
+dbt_packages/
+estado/
+.user.yml
+*.duckdb
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+*.log

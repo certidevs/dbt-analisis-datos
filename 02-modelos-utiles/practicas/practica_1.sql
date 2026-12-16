@@ -1,0 +1,20 @@
+-- Práctica 1: las ventas mensuales de 2025 desde el modelo.
+--
+-- Escribe una consulta sobre main.fct_pedidos que devuelva el importe
+-- vendido en cada mes de 2025, con dos decimales, de enero a diciembre.
+-- fct_pedidos tiene una fila por pedido entregado.
+--
+-- Resultado esperado (mes, euros), doce filas:
+--   2025-01-01 35657.71, 2025-02-01 24647.04, 2025-03-01 29538.16,
+--   2025-04-01 34435.94, 2025-05-01 37063.89, 2025-06-01 36892.12,
+--   2025-07-01 49319.22, 2025-08-01 42329.02, 2025-09-01 37510.64,
+--   2025-10-01 31114.17, 2025-11-01 40056.84, 2025-12-01 44908.70
+--
+-- Ejecuta tu consulta con el cliente de DuckDB, desde la carpeta del
+-- repositorio, con el proyecto ya construido (dbt build):
+--
+--     duckdb proyecto-brujula/tienda.duckdb -c ".read 02-modelos-utiles/practicas/practica_1.sql"
+--
+-- La solución está en soluciones/practica_1_resuelta.sql.
+
+-- TU CONSULTA AQUÍ

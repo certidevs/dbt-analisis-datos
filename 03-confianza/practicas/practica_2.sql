@@ -1,0 +1,16 @@
+-- Práctica 2: los devueltos por canal.
+--
+-- Escribe una consulta sobre crudo.pedidos que devuelva cuántos pedidos se
+-- han devuelto en cada canal, ordenados por canal. El estado de los
+-- devueltos en la tabla en crudo es 'Devuelto', con mayúscula.
+--
+-- Resultado esperado (canal, devueltos): App 74, Tienda 40, Web 164
+--
+-- Ejecuta tu consulta con el cliente de DuckDB, desde la carpeta del
+-- repositorio, con la base del proyecto ya cargada:
+--
+--     duckdb proyecto-brujula/tienda.duckdb -c ".read 03-confianza/practicas/practica_2.sql"
+--
+-- La solución está en soluciones/practica_2_resuelta.sql.
+
+-- TU CONSULTA AQUÍ

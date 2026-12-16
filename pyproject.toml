@@ -1,0 +1,13 @@
+[project]
+name = "dbt-analisis-datos"
+version = "0.1.0"
+description = "Código, datos y prácticas del curso dbt para análisis de datos"
+requires-python = ">=3.12"
+dependencies = [
+    "dbt>=2.0",
+    "duckdb>=1.1",
+]
+
+[tool.uv]
+# El repositorio no se instala como paquete: el proyecto dbt se ejecuta tal cual
+package = false
