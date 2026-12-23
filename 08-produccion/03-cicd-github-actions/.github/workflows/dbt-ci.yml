@@ -1,0 +1,51 @@
+# Copia este fichero a .github/workflows/dbt-ci.yml en tu proyecto.
+
+name: dbt CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'models/**'
+      - 'macros/**'
+      - 'tests/**'
+      - 'seeds/**'
+      - 'dbt_project.yml'
+      - '.github/workflows/dbt-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Sincronizar dependencias
+        run: python -m pip install uv && uv sync --frozen
+
+      - name: Cargar datos de Brújula
+        run: uv run duckdb -no-init < cargar.sql
+
+      - name: Instalar paquetes dbt
+        run: uv run dbt deps
+
+      - name: Validar los modelos y pruebas
+        run: uv run dbt build --target ci
+
+      - name: Guardar el manifest
+        if: always() && hashFiles('target/manifest.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: dbt-ci-artifacts
+          path: target/
+          retention-days: 7

@@ -1,15 +1,5 @@
 version: 2
 models:
-  - name: fct_lineas
-    description: Una fila por línea de pedido, sea cual sea el estado del pedido.
-    columns:
-      - name: importe_linea
-        description: Euros de la línea tras aplicar el descuento.
-  - name: fct_pedidos
-    description: Una fila por pedido entregado con el total tras descuentos.
-    columns:
-      - name: importe
-        description: Suma en euros de las líneas del pedido tras aplicar descuentos.
   - name: dim_clientes
     description: Una fila por cliente, con su ciudad, su alta y cómo llegó a la tienda.
   - name: dim_productos
@@ -18,6 +8,16 @@ models:
     description: Un día por fila, desde el primer pedido hasta el último.
   - name: resumen_canales
     description: Importe mensual por canal de los pedidos entregados desde fecha_inicio.
+  - name: ventas_por_canal
+    description: Pedidos y ventas de cada canal, calculadas sobre las líneas de pedido.
+  - name: resumen_por_canal
+    description: Las ventas por canal con su porcentaje sobre el total.
+  - name: importe_por_categoria_y_canal
+    description: Importe vendido por categoría, repartido por canal.
+  - name: ventas_por_semana
+    description: Líneas y euros de venta por semana ISO.
+  - name: importe_convertido
+    description: Importe de cada línea de venta convertido con la macro segura.
 
 exposures:
   - name: informe_ventas

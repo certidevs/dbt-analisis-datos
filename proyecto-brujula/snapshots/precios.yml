@@ -1,6 +1,6 @@
 snapshots:
   - name: precios_productos
-    relation: source('tienda', 'productos')
+    relation: source('brujula', 'productos')
     config:
       unique_key: producto_id
       strategy: check

@@ -3,8 +3,8 @@ with modelo as (
 ),
 origen as (
     select sum(l.unidades * l.precio * (1 - l.descuento)) as total
-    from {{ source('tienda', 'lineas_pedido') }} as l
-    join {{ source('tienda', 'pedidos') }} as p using (pedido_id)
+    from {{ source('brujula', 'lineas_pedido') }} as l
+    join {{ source('brujula', 'pedidos') }} as p using (pedido_id)
     where lower(p.estado) = 'entregado'
 )
 select modelo.total as total_modelo, origen.total as total_origen

@@ -1,5 +1,23 @@
 version: 2
+
 models:
+  - name: stg_clientes
+    description: '{{ doc("stg_clientes") }}'
+    config:
+      tags: ['diario']
+    columns:
+      - name: cliente_id
+        description: "Clave primaria del cliente"
+        data_tests:
+          - unique
+          - not_null
+      - name: captacion
+        description: "Canal por el que llegó el cliente, en minúsculas"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['buscador', 'redes sociales', 'boletín', 'recomendación']
+
   - name: stg_pedidos
     columns:
       - name: pedido_id
@@ -18,31 +36,16 @@ models:
           - accepted_values:
               arguments:
                 values: ['web', 'app', 'tienda']
-              config:
-                severity: warn
       - name: cliente_id
         data_tests:
           - relationships:
               arguments:
                 to: ref('stg_clientes')
                 field: cliente_id
-              config:
-                warn_if: '>0'
-                error_if: '>10'
+
   - name: stg_lineas_pedido
     columns:
       - name: linea_id
-        data_tests: [unique, not_null]
-
-unit_tests:
-  - name: importe_con_descuento
-    model: stg_lineas_pedido
-    given:
-      - input: source('tienda', 'lineas_pedido')
-        rows:
-          - {linea_id: 1, unidades: 2, precio: 10, descuento: 0.1}
-          - {linea_id: 2, unidades: 1, precio: 5, descuento: 0}
-    expect:
-      rows:
-        - {linea_id: 1, importe_linea: 18}
-        - {linea_id: 2, importe_linea: 5}
+        data_tests:
+          - unique
+          - not_null

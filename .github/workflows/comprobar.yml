@@ -15,24 +15,22 @@ jobs:
         uses: astral-sh/setup-uv@v6
 
       - name: Instalar las bibliotecas
-        run: uv sync
+        run: uv sync --frozen
 
       - name: Descargar los datos de Brújula
         run: uv run python datos/descargar.py
 
       - name: Cargar las tablas en crudo
-        run: uv run python proyecto-brujula/cargar.py
+        run: uv run duckdb -no-init -f cargar.sql
+        working-directory: proyecto-brujula
 
       - name: Instalar los paquetes de dbt
-        run: cd proyecto-brujula && uv run dbt deps
+        run: uv run dbt deps
+        working-directory: proyecto-brujula
 
-      - name: Construir el proyecto terminado
-        run: cd proyecto-brujula && uv run dbt build
+      - name: Construir el proyecto
+        run: uv run dbt build
+        working-directory: proyecto-brujula
 
-      - name: Comprobar las soluciones de las prácticas
-        run: |
-          for modulo in 01-primer-proyecto 02-modelos-utiles 03-confianza; do
-            echo "::group::$modulo"
-            uv run python "$modulo/practicas/comprobar.py"
-            echo "::endgroup::"
-          done
+      - name: Comprobar las prácticas
+        run: uv run python comprobar.py

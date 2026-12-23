@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fct_lineas
+    description: Una fila por línea de pedido, sea cual sea el estado del pedido.
+    columns:
+      - name: importe_linea
+        description: Euros de la línea tras aplicar el descuento.
+
+  - name: fct_pedidos
+    description: Una fila por pedido entregado con el total tras descuentos.
+    columns:
+      - name: importe
+        description: Suma en euros de las líneas del pedido tras aplicar descuentos.
+
+  - name: dim_canales
+    description: Una fila por canal de venta, con su tipo, presencial o digital.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: canal
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+      - name: tipo_canal
+        data_type: varchar
+        data_tests:
+          - not_null
+
+  - name: fct_ventas
+    description: "Importe agregado por pedido, con granularidad de pedido"
+    columns:
+      - name: pedido_id
+        data_tests:
+          - unique
+          - not_null
+      - name: canal
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_canales')
+                field: canal
+      - name: importe
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "importe >= 0"

@@ -1,0 +1,40 @@
+# Copia este fichero a profiles/profiles.yml y quédate con el destino que uses.
+# Ninguna contraseña va escrita: todas se leen del entorno con env_var().
+
+mi_proyecto:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: dbt_user
+      password: "{{ env_var('DBT_PG_PASSWORD') }}"
+      dbname: warehouse
+      schema: "dev_{{ env_var('USER') }}"
+      threads: 4
+      connect_timeout: 10
+      search_path: public
+
+    snowflake:
+      type: snowflake
+      account: tu_cuenta.us-east-1
+      user: dbt_user
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      database: ANALYTICS
+      warehouse: TRANSFORM_WH
+      schema: DEV_TU_USUARIO
+      threads: 4
+      query_tag: dbt_dev
+
+    bigquery:
+      type: bigquery
+      method: service-account
+      project: tu-proyecto-gcp
+      dataset: dev_tu_usuario
+      threads: 4
+      keyfile: /ruta/a/tu-clave.json
+      timeout_seconds: 300
+      location: EU
+      priority: interactive

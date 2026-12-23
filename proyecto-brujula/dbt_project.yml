@@ -1,7 +1,20 @@
+# dbt_project.yml
+# El proyecto que descargas con el curso, con lo que añade cada lección.
+
 name: tienda
-version: '1.0'
+version: '1.0.0'
 profile: tienda
 model-paths: [models]
+macro-paths: [macros]
+seed-paths: [seeds]
+test-paths: [tests]
+check-paths: [checks]
+snapshot-paths: [snapshots]
+clean-targets: [target, dbt_packages]
+flags:
+  send_anonymous_usage_stats: false
+info_schema:
+  version: 1
 models:
   tienda:
     staging:
@@ -10,9 +23,33 @@ models:
       +materialized: view
     marts:
       +materialized: table
-flags:
-  send_anonymous_usage_stats: false
+seeds:
+  tienda:
+    +schema: referencia
+    mapa_canales:
+      +column_types:
+        canal: varchar
+        es_digital: boolean
 vars:
   fecha_inicio: '2025-01-01'
-info_schema:
-  version: 1
+  fecha_desde: '2024-01-01'
+  incluir_iva: false
+on-run-start:
+  - "create schema if not exists {{ target.schema }}"
+  - >
+    create table if not exists {{ target.schema }}.hook_log (
+      momento timestamp,
+      evento varchar,
+      detalle varchar
+    )
+  - >
+    insert into {{ target.schema }}.hook_log
+    values (current_timestamp, 'inicio', 'dbt build')
+on-run-end:
+  - >
+    insert into {{ target.schema }}.hook_log
+    values (
+      current_timestamp,
+      'fin',
+      '{{ results | length }} resultados'
+    )

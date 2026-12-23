@@ -5,11 +5,19 @@ tienda:
       type: duckdb
       path: tienda.duckdb
       schema: main
-    referencia:
+      threads: 4
+    ci:
       type: duckdb
       path: tienda.duckdb
-      schema: publicacion
+      schema: ci
+      threads: 4
+    prod:
+      type: duckdb
+      path: tienda.duckdb
+      schema: prod
+      threads: 4
     revision:
       type: duckdb
       path: tienda.duckdb
       schema: revision
+      threads: 4

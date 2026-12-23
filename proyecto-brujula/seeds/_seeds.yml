@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+  - name: mapa_canales
+    description: Clasificación de los canales de venta de Brújula
+    columns:
+      - name: canal
+        description: Nombre del canal tal como aparece en la fuente de ventas
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['App', 'Tienda', 'Web']
+      - name: es_digital
+        description: Indica si las ventas del canal se realizan por medios digitales
+        data_tests:
+          - not_null

@@ -1,0 +1,20 @@
+# Copia este fichero a profiles/profiles.yml y cambia el nombre del perfil.
+# La contraseña de PostgreSQL se lee del entorno, así que no acaba en Git.
+
+dbt_duckdb_aula:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: /workspace/aula.duckdb
+      schema: main
+      threads: 1
+    pg:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: analytics
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: warehouse
+      schema: dev
+      threads: 4

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: ventas_con_clave
+    description: Líneas de venta con clave calculada para su seguimiento
+    columns:
+      - name: importe
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 299
+          - dbt_expectations.expect_column_values_to_not_be_null
+      - name: canal
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              arguments:
+                value_set: ['App', 'Tienda', 'Web']
+      - name: fecha
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: "DATE '2024-01-01'"
+                max_value: "DATE '2025-12-31'"
